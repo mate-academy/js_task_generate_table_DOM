@@ -3,7 +3,7 @@
 const tbl = document.querySelector('.dashboard');
 
 import('./lib/people.json').then((data) => {
-  const people = data.default;
+  const people = Array.isArray(data) ? data : data.default;
 
   people.forEach((person) => {
     const row = document.createElement('tr');
