@@ -1,41 +1,43 @@
 'use strict';
 
-import people from './lib/people.json';
-
 const tbl = document.querySelector('.dashboard');
 
-people.forEach((person) => {
-  const row = document.createElement('tr');
+import('./lib/people.json').then((data) => {
+  const people = data.default;
 
-  const nameCell = document.createElement('td');
+  people.forEach((person) => {
+    const row = document.createElement('tr');
 
-  nameCell.textContent = person.name;
+    const nameCell = document.createElement('td');
 
-  const genderCell = document.createElement('td');
+    nameCell.textContent = person.name;
 
-  if (person.sex === 'm') {
-    genderCell.textContent = 'Male';
-  } else {
-    genderCell.textContent = 'Female';
-  }
+    const genderCell = document.createElement('td');
 
-  const bornCell = document.createElement('td');
+    if (person.sex === 'm') {
+      genderCell.textContent = 'Male';
+    } else {
+      genderCell.textContent = 'Female';
+    }
 
-  bornCell.textContent = person.born;
+    const bornCell = document.createElement('td');
 
-  const diedCell = document.createElement('td');
+    bornCell.textContent = person.born;
 
-  diedCell.textContent = person.died;
+    const diedCell = document.createElement('td');
 
-  const ageCell = document.createElement('td');
+    diedCell.textContent = person.died;
 
-  ageCell.textContent = person.died - person.born;
+    const ageCell = document.createElement('td');
 
-  const centuryCell = document.createElement('td');
+    ageCell.textContent = person.died - person.born;
 
-  centuryCell.textContent = Math.ceil(person.died / 100);
+    const centuryCell = document.createElement('td');
 
-  row.append(nameCell, genderCell, bornCell, diedCell, ageCell, centuryCell);
+    centuryCell.textContent = Math.ceil(person.died / 100);
 
-  tbl.append(row);
+    row.append(nameCell, genderCell, bornCell, diedCell, ageCell, centuryCell);
+
+    tbl.append(row);
+  });
 });
