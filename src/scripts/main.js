@@ -1,43 +1,23 @@
 'use strict';
 
-const tbl = document.querySelector('.dashboard');
+import people from './people.json';
 
-import('./lib/people.json').then((data) => {
-  const people = Array.isArray(data) ? data : data.default;
+const table = document.querySelector('.dashboard');
 
-  people.forEach((person) => {
-    const row = document.createElement('tr');
+table.innerHTML += people
+  .map(({ name: personName, gender, born, died }) => {
+    const age = died - born;
+    const century = Math.ceil(died / 100);
 
-    const nameCell = document.createElement('td');
-
-    nameCell.textContent = person.name;
-
-    const genderCell = document.createElement('td');
-
-    if (person.sex === 'm') {
-      genderCell.textContent = 'Male';
-    } else {
-      genderCell.textContent = 'Female';
-    }
-
-    const bornCell = document.createElement('td');
-
-    bornCell.textContent = person.born;
-
-    const diedCell = document.createElement('td');
-
-    diedCell.textContent = person.died;
-
-    const ageCell = document.createElement('td');
-
-    ageCell.textContent = person.died - person.born;
-
-    const centuryCell = document.createElement('td');
-
-    centuryCell.textContent = Math.ceil(person.died / 100);
-
-    row.append(nameCell, genderCell, bornCell, diedCell, ageCell, centuryCell);
-
-    tbl.append(row);
-  });
-});
+    return `
+      <tr>
+        <td>${personName}</td>
+        <td>${gender}</td>
+        <td>${born}</td>
+        <td>${died}</td>
+        <td>${age}</td>
+        <td>${century}</td>
+      </tr>
+    `;
+  })
+  .join('');
