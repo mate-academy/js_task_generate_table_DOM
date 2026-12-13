@@ -358,3 +358,24 @@ const people = [
 console.log(people); // you can remove it
 
 // write your code here
+
+const tableBody = document.querySelector('.dashboard tbody');
+
+let html = '';
+
+for (const person of people) {
+  const { name: nm, sex, born, died } = person;
+
+  html += `
+    <tr>
+      <td>${nm}</td>
+      <td>${sex === 'm' ? 'Male' : 'Female'}</td>
+      <td>${born}</td>
+      <td>${died}</td>
+      <td>${died - born}</td>
+      <td>${Math.ceil(died / 100)}</td>
+    </tr>
+  `;
+}
+
+tableBody.innerHTML += html;
