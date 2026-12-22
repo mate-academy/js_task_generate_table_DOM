@@ -357,4 +357,35 @@ const people = [
 // eslint-disable-next-line no-console
 console.log(people); // you can remove it
 
-// write your code here
+const table = document.querySelector('.dashboard');
+
+people.forEach((el) => {
+  const row = document.createElement('tr');
+
+  table.append(row);
+
+  const names = document.createElement('td');
+  const gender = document.createElement('td');
+  const born = document.createElement('td');
+  const died = document.createElement('td');
+  const age = document.createElement('td');
+  const century = document.createElement('td');
+
+  row.append(names);
+  row.append(gender);
+  row.append(born);
+  row.append(died);
+  row.append(age);
+  row.append(century);
+
+  names.textContent = el.name;
+  gender.textContent = 'Male';
+
+  if (el.sex === 'f') {
+    gender.textContent = 'Female';
+  }
+  born.textContent = el.born;
+  died.textContent = el.died;
+  age.textContent = el.died - el.born;
+  century.textContent = Math.floor(el.died / 100);
+});
