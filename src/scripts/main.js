@@ -355,7 +355,7 @@ const people = [
 ];
 
 // eslint-disable-next-line no-console
-console.log(people); // you can remove it
+console.log(people);
 
 const table = document.querySelector('.dashboard');
 
@@ -379,10 +379,10 @@ people.forEach((el) => {
   row.append(century);
 
   names.textContent = el.name;
-  gender.textContent = 'Male';
+  gender.textContent = 'Female';
 
-  if (el.sex === 'f') {
-    gender.textContent = 'Female';
+  if (el.sex === 'm') {
+    gender.textContent = 'Male';
   }
   born.textContent = el.born;
   died.textContent = el.died;
