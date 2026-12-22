@@ -387,5 +387,5 @@ people.forEach((el) => {
   born.textContent = el.born;
   died.textContent = el.died;
   age.textContent = el.died - el.born;
-  century.textContent = Math.floor(el.died / 100);
+  century.textContent = Math.ceil(el.died / 100);
 });
