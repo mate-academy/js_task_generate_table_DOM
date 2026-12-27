@@ -355,6 +355,28 @@ const people = [
 ];
 
 // eslint-disable-next-line no-console
-console.log(people); // you can remove it
 
-// write your code here
+const parentTable = document.querySelector('.dashboard tbody');
+
+const createColumn = (text) => {
+  const column = document.createElement('td');
+
+  column.innerHTML = text;
+
+  return column;
+};
+
+people.forEach((el) => {
+  const row = document.createElement('tr');
+
+  row.append(
+    createColumn(el.name),
+    createColumn(el.sex === 'm' ? 'Male' : 'Female'),
+    createColumn(el.born),
+    createColumn(el.died),
+    createColumn(el.died - el.born),
+    createColumn(Math.ceil(el.died / 100)),
+  );
+
+  parentTable.append(row);
+});
